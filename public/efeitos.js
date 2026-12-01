@@ -61,7 +61,7 @@ const EFEITOS = [
   ['.recibo', 'zoom'],
   ['.oferta-texto li', 'esquerda'],
   ['.faq details', 'sobe'],
-  ['.logo-final', 'zoom']
+  ['.calculadora', 'zoom']
 ];
 let pendentes = [];
 if (!semMovimento) {
@@ -148,6 +148,41 @@ pontos.forEach((b, i) => b.addEventListener('click', () => {
   scrollTo({ top: topo - faixa.offsetHeight + percurso() * (i + .5) / ESTADOS.length });
 }));
 mostrarPasso(semMovimento ? 5 : 0);
+
+/* ---------- Calculadora da promoção: digita a conta do desconto ---------- */
+const calc = $('.calculadora'), visorCalc = $('.calc-visor'), conta = $('#calcConta'), total = $('#calcTotal');
+const { oferta, finalDaPagina } = window.CONFIG.precos;
+const desconto = oferta - finalDaPagina;
+const sequencia = [...String(oferta), '−', ...String(desconto), '='];
+let posicao = 0, relogioCalc = null;
+function apertar() {
+  if (posicao === 0) { conta.textContent = ''; total.textContent = '0'; visorCalc.classList.remove('pronto'); }
+  const t = sequencia[posicao++];
+  const tecla = $(`[data-tecla="${t}"]`, calc);
+  tecla.classList.add('apertada');
+  setTimeout(() => tecla.classList.remove('apertada'), 220);
+  if (t === '=') {
+    conta.textContent = `${oferta} − ${desconto} =`;
+    total.textContent = curto(finalDaPagina);
+    visorCalc.classList.add('pronto');
+    posicao = 0;
+    relogioCalc = setTimeout(apertar, 3600); // deixa o preço parado antes de repetir
+    return;
+  }
+  conta.textContent += t === '−' ? ' − ' : t;
+  total.textContent = conta.textContent.split(' − ').pop() || total.textContent;
+  relogioCalc = setTimeout(apertar, 380);
+}
+conta.textContent = `${oferta} − ${desconto} =`;
+total.textContent = curto(finalDaPagina);
+if (!semMovimento) {
+  // só anima enquanto está na tela
+  new IntersectionObserver(([item]) => {
+    clearTimeout(relogioCalc);
+    posicao = 0;
+    if (item.isIntersecting) relogioCalc = setTimeout(apertar, 500);
+  }, { threshold: .4 }).observe(calc);
+}
 
 /* ---------- Explorador de aulas ---------- */
 const modulos = $$('.modulo'), abasModulo = $$('[data-modulo]'), busca = $('#buscaAula');
