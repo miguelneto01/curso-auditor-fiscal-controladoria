@@ -430,7 +430,7 @@ const DEPOIMENTOS = [
   ['Aluna fictícia Carla', 'A aula de DRE ficou clara. Refiz o balanço sozinha no mesmo dia.', 31],
   ['Aluno fictício Diego', 'Estudo no ônibus, uma aula por vez. O material em PDF ajuda muito.', 12],
   ['Aluna fictícia Elaine', 'Os simulados com cronômetro me ensinaram a controlar o tempo.', 27],
-  ['Aluno fictício Felipe', 'Gostei da parte da Lei 9.613, nunca tinha visto explicada assim.', 15]
+  ['Aluno fictício Felipe', 'Gostei do módulo de auditoria, nunca tinha visto explicado assim.', 15]
 ];
 const carrossel = $('#carrossel');
 function cartao([nome, texto, curtidas], foto) {
