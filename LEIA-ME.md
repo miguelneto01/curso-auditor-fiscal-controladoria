@@ -15,6 +15,16 @@ Depois acesse http://localhost:3000
 - Imagem de compartilhamento: `public/assets/og-capa.jpg` (1200x630).
 - A logo recebida tem só 263x67. Peça o arquivo original em SVG ou PNG grande para ficar nítida.
 
+## Publicação
+- Site: https://curso-auditor-fiscal-controladoria.vercel.app
+- Código: https://github.com/miguelneto01/curso-auditor-fiscal-controladoria (público)
+- Cada envio para o ramo main publica de novo na Vercel.
+- Endereços .vercel.app saem com noindex (vercel.json): o Google não os lista. Com domínio próprio a
+  página passa a ser indexável. Troque então o endereço em index.html, robots.txt e sitemap.xml.
+- Prazo por IP na Vercel: o server.js não roda lá. Sem banco, o prazo fica no navegador da pessoa.
+  Para valer por IP no servidor, adicione um Redis (Upstash) no painel Storage do projeto, ligue ao
+  projeto e publique de novo. A função api/oferta.js usa as variáveis automaticamente.
+
 ## Prazo da oferta por IP
 - Vence às 23h59 (horário de Brasília) do dia seguinte à primeira visita daquele IP.
 - Recarregar, limpar o navegador ou usar aba anônima não reinicia o prazo (com o `server.js`).
@@ -28,7 +38,7 @@ Depois acesse http://localhost:3000
   api.ipify.org e guarda o prazo no navegador. Essa versão pode ser burlada limpando os dados.
 
 ## Antes de publicar de verdade
-- [ ] Trocar `https://www.exemplo.com.br` em `index.html`, `robots.txt` e `sitemap.xml`.
+- [ ] Ao usar domínio próprio, trocar o endereço atual em `index.html`, `robots.txt` e `sitemap.xml`.
 - [ ] Trocar os depoimentos fictícios por reais e autorizados (ou remover a seção).
 - [ ] Conferir números (aulas, questões, simulados), preços, bônus, garantia e prazo de acesso.
 - [ ] Confirmar com o professor a biografia, a idade das informações e a autorização de uso das fotos.
