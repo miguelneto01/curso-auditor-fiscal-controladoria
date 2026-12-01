@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- SEO: troque https://www.exemplo.com.br pelo domínio real (aqui, no robots.txt e no sitemap.xml) -->
+<title>Auditor Fiscal e Controladoria | Prof. Georg Barros</title>
+<meta name="description" content="Curso Auditor Fiscal e Controladoria, com o Professor Georg Barros: partidas dobradas, balanço patrimonial, DRE, CPCs e a Lei 9.613/98. Aulas, questões comentadas e calculadoras.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Professor Georg Barros">
+<meta name="theme-color" content="#0a2444">
+<link rel="canonical" href="https://www.exemplo.com.br/">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" as="image" href="assets/prof-notebook.webp" type="image/webp">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Professor Georg Barros">
+<meta property="og:title" content="Curso Auditor Fiscal e Controladoria | Professor Georg Barros">
+<meta property="og:description" content="Aulas, questões comentadas e calculadoras interativas para a prova de Contabilidade.">
+<meta property="og:url" content="https://www.exemplo.com.br/">
+<meta property="og:image" content="https://www.exemplo.com.br/assets/og-capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Auditor Fiscal e Controladoria | Prof. Georg Barros">
+<meta name="twitter:description" content="Aulas, questões comentadas e calculadoras interativas.">
+<meta name="twitter:image" content="https://www.exemplo.com.br/assets/og-capa.jpg">
+
+<!-- Dados estruturados. De propósito SEM avaliações/estrelas: o Google pune review que não é real. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.exemplo.com.br/#professor",
+      "name": "Georg Barros",
+      "jobTitle": "Professor universitário de Contabilidade",
+      "image": "https://www.exemplo.com.br/assets/og-capa.jpg",
+      "url": "https://www.exemplo.com.br/"
+    },
+    {
+      "@type": "Course",
+      "@id": "https://www.exemplo.com.br/#curso",
+      "name": "Auditor Fiscal e Controladoria",
+      "description": "Curso online de Contabilidade para concursos públicos, com partidas dobradas, balanço patrimonial, DRE, CPCs e Lei 9.613/98.",
+      "inLanguage": "pt-BR",
+      "provider": { "@id": "https://www.exemplo.com.br/#professor" },
+      "offers": { "@type": "Offer", "category": "Paid", "price": "497.00", "priceCurrency": "BRL", "url": "https://www.exemplo.com.br/#oferta" },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT60H" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Preciso já saber Contabilidade para começar?", "acceptedAnswer": { "@type": "Answer", "text": "Não. O primeiro módulo parte do zero, com patrimônio, contas, débito e crédito." } },
+        { "@type": "Question", "name": "Por quanto tempo tenho acesso?", "acceptedAnswer": { "@type": "Answer", "text": "O acesso é de 12 meses a partir da confirmação da compra." } },
+        { "@type": "Question", "name": "E se eu não gostar?", "acceptedAnswer": { "@type": "Answer", "text": "Você pode pedir o reembolso em até 7 dias após a compra." } },
+        { "@type": "Question", "name": "Como recebo os vídeos da comunidade no YouTube?", "acceptedAnswer": { "@type": "Answer", "text": "O acesso é um bônus de quem se matricula pela promoção do final da página, dentro do prazo. O link é enviado após a confirmação da compra." } },
+        { "@type": "Question", "name": "Como funciona o prazo da oferta?", "acceptedAnswer": { "@type": "Answer", "text": "O desconto vale até as 23h59 do dia seguinte à sua primeira visita. O prazo é ligado ao seu endereço IP e não recomeça quando a página é recarregada." } }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,700..800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="efeitos.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div class="progresso" aria-hidden="true"><i id="barraLeitura"></i></div>
+
+<div class="faixa">
+  <p><span data-estado="ativa">Seu desconto termina em</span><span data-estado="expirada" hidden>O prazo do desconto terminou</span></p>
+  <div class="relogio" data-relogio role="timer" aria-label="Tempo restante da oferta"></div>
+  <a href="#oferta">Ver oferta</a>
+</div>
+
+<header class="topo">
+  <a class="marca" href="#conteudo"><img src="assets/logo.png" width="263" height="67" alt="Professor Georg Barros"></a>
+  <button type="button" class="abrir-menu" id="abrirMenu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><span>Menu</span></button>
+  <nav aria-label="Seções" id="menu">
+    <a href="#modulos">Aulas</a>
+    <a href="#calculadoras">Calculadoras</a>
+    <a href="#professor">Professor</a>
+    <a href="#alunos">Alunos</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="botao pequeno" href="#oferta">Quero me matricular</a>
+</header>
+
+<main id="conteudo">
+
+<section class="heroi">
+  <div class="heroi-texto">
+    <h1>Contabilidade para concursos que fecha na sua cabeça</h1>
+    <p class="curso-nome">Curso <b>Auditor Fiscal e Controladoria</b>, com o Professor Georg Barros.</p>
+    <p>Do débito e crédito ao balanço completo, com questões comentadas e contas que você mexe e vê o resultado na hora.</p>
+    <div class="acoes">
+      <button class="botao grande" data-comprar>Quero me matricular</button>    </div>
+    <p class="nota"><span data-icon="escudo"></span> 7 dias para pedir reembolso</p>
+  </div>
+  <div class="heroi-arte">
+    <div class="disco" aria-hidden="true"></div>
+    <picture><source srcset="assets/prof-notebook.webp" type="image/webp"><img class="heroi-foto" src="assets/prof-notebook.png" width="598" height="772" alt="Professor Georg Barros sorrindo com um notebook na mão" fetchpriority="high"></picture>
+    <div class="razonete" aria-hidden="true">
+      <strong>Razonete: Caixa</strong>
+      <div class="razonete-cab"><span>Débito</span><span>Crédito</span></div>
+      <div class="razonete-corpo"><ul id="lancD"></ul><ul id="lancC"></ul></div>
+      <p>Saldo <output id="saldo">R$ 0</output></p>
+    </div>
+  </div>
+</section>
+
+<ul class="numeros" aria-label="O curso em números">
+  <li><strong data-contar="120">120</strong> <span>aulas em vídeo</span></li>
+  <li><strong data-contar="2400" data-prefixo="+">+2.400</strong> <span>questões comentadas</span></li>
+  <li><strong data-contar="60" data-sufixo="h">60h</strong> <span>de conteúdo</span></li>
+  <li><strong data-contar="18">18</strong> <span>simulados cronometrados</span></li>
+</ul>
+
+<div class="fitas" aria-hidden="true">
+  <p><span>Partidas dobradas</span><span>Balanço patrimonial</span><span>DRE</span><span>CMV</span><span>Depreciação</span><span>CPCs</span><span>Fluxo de caixa</span><span>Índices de liquidez</span><span>DVA</span><span>Lei 9.613/98</span><span>Partidas dobradas</span><span>Balanço patrimonial</span><span>DRE</span><span>CMV</span><span>Depreciação</span><span>CPCs</span><span>Fluxo de caixa</span><span>Índices de liquidez</span><span>DVA</span><span>Lei 9.613/98</span><span>Partidas dobradas</span><span>Balanço patrimonial</span><span>DRE</span><span>CMV</span><span>Depreciação</span><span>CPCs</span><span>Fluxo de caixa</span><span>Índices de liquidez</span><span>DVA</span><span>Lei 9.613/98</span></p>
+  <p><span>Lei 9.613/98</span><span>DVA</span><span>Índices de liquidez</span><span>Fluxo de caixa</span><span>CPCs</span><span>Depreciação</span><span>CMV</span><span>DRE</span><span>Balanço patrimonial</span><span>Partidas dobradas</span><span>Lei 9.613/98</span><span>DVA</span><span>Índices de liquidez</span><span>Fluxo de caixa</span><span>CPCs</span><span>Depreciação</span><span>CMV</span><span>DRE</span><span>Balanço patrimonial</span><span>Partidas dobradas</span><span>Lei 9.613/98</span><span>DVA</span><span>Índices de liquidez</span><span>Fluxo de caixa</span><span>CPCs</span><span>Depreciação</span><span>CMV</span><span>DRE</span><span>Balanço patrimonial</span><span>Partidas dobradas</span></p>
+</div>
+
+<section class="bloco gelo dores">
+  <h2>Feito para quem trava na hora da conta</h2>
+  <ul>
+    <li><span data-icon="balanca"></span><div><h3>Débito ou crédito?</h3><p>Você para de decorar e passa a enxergar de onde o recurso vem e para onde ele vai.</p></div></li>
+    <li><span data-icon="relogio"></span><div><h3>Falta tempo na prova</h3><p>Treino com cronômetro e atalhos para resolver questões de DRE e balanço com segurança.</p></div></li>
+    <li><span data-icon="alvo"></span><div><h3>A banca pega no detalhe</h3><p>Questões comentadas mostram onde está a pegadinha e por que cada alternativa cai.</p></div></li>
+  </ul>
+</section>
+
+<section class="historia" id="balanco" aria-labelledby="tituloHistoria">
+  <div class="historia-palco">
+    <div class="historia-texto">
+      <h2 id="tituloHistoria">Role a página e veja o balanço se montar</h2>
+      <ol class="passos-balanco">
+        <li><h3>A empresa ainda está vazia</h3><p>Cada lançamento a partir daqui mexe em pelo menos duas contas.</p></li>
+        <li><h3>Os sócios entram com R$ 50.000</h3><p>Entra dinheiro no Caixa e nasce o Capital Social.</p></li>
+        <li><h3>Compra a prazo: R$ 20.000</h3><p>O Estoque aumenta e surge a dívida com Fornecedores.</p></li>
+        <li><h3>Móveis à vista: R$ 15.000</h3><p>Troca dentro do ativo: sai do Caixa e entra no Imobilizado.</p></li>
+        <li><h3>Venda à vista por R$ 18.000</h3><p>A mercadoria custou R$ 10.000. O resultado de R$ 8.000 aumenta o patrimônio líquido. Exemplo sem tributos.</p></li>
+        <li class="atual"><h3>Pagamento de R$ 12.000 ao fornecedor</h3><p>Caixa e Fornecedores diminuem juntos. O balanço continua fechando.</p></li>
+      </ol>
+      <div class="pontos" aria-label="Ir para um lançamento">
+        <button type="button" aria-label="Início"></button><button type="button" aria-label="Capital"></button><button type="button" aria-label="Compra a prazo"></button><button type="button" aria-label="Móveis"></button><button type="button" aria-label="Venda"></button><button type="button" aria-label="Pagamento"></button>
+      </div>
+    </div>
+    <div class="balanco">
+      <p class="balanco-nome">Balanço patrimonial</p>
+      <div class="balanco-lados">
+        <div>
+          <h4>Ativo</h4>
+          <ul><li><span>Caixa</span><output id="b-caixa">R$ 41.000</output></li><li><span>Estoques</span><output id="b-estoques">R$ 10.000</output></li><li><span>Imobilizado</span><output id="b-imobilizado">R$ 15.000</output></li></ul>
+        </div>
+        <div>
+          <h4>Passivo + PL</h4>
+          <ul><li><span>Fornecedores</span><output id="b-fornecedores">R$ 8.000</output></li><li><span>Capital Social</span><output id="b-capital">R$ 50.000</output></li><li><span>Resultado</span><output id="b-resultado">R$ 8.000</output></li></ul>
+        </div>
+      </div>
+      <div class="balanco-total"><output id="b-ativo">R$ 66.000</output><span class="igual" id="selo">=</span><output id="b-passivo">R$ 66.000</output></div>
+      <p class="fecha">Os dois lados fecham</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloco metodo" id="metodo">
+  <h2>Como você estuda cada assunto</h2>
+  <ol class="etapas" id="etapas">
+    <li><span data-icon="play"></span><h3>Assiste à aula</h3><p>Explicação curta, com a conta feita na tela.</p></li>
+    <li><span data-icon="check"></span><h3>Resolve questões</h3><p>Você pratica logo depois e lê o comentário de cada alternativa.</p></li>
+    <li><span data-icon="relogio"></span><h3>Faz o simulado</h3><p>Com cronômetro, para treinar o ritmo da prova.</p></li>
+    <li><span data-icon="alvo"></span><h3>Revisa os erros</h3><p>Volta direto ao ponto que ainda não fechou.</p></li>
+  </ol>
+</section>
+
+<section class="bloco gelo explorar" id="modulos">
+  <div class="explorar-topo">
+    <div>
+      <h2>Explore as aulas por dentro</h2>
+      <p>Uma amostra do programa, na ordem de estudo. Escolha um módulo e toque em uma aula para ver o que ela ensina.</p>
+      <p class="aviso-demo">Programa, nomes e durações das aulas são ilustrativos.</p>
+    </div>
+    <label class="busca"><span>Procurar uma aula</span>
+      <input type="search" id="buscaAula" placeholder="Ex.: depreciação" autocomplete="off"></label>
+  </div>
+  <div class="explorar-corpo">
+    <div class="lista-modulos" id="listaModulos" aria-label="Módulos">
+      <button type="button" data-modulo="m1" aria-pressed="true"><b>1</b><span>Patrimônio e partidas dobradas<small>6 aulas · 144 min</small></span></button>
+      <button type="button" data-modulo="m2" aria-pressed="false"><b>2</b><span>Escrituração e mercadorias<small>6 aulas · 168 min</small></span></button>
+      <button type="button" data-modulo="m3" aria-pressed="false"><b>3</b><span>Balanço patrimonial e DRE<small>6 aulas · 156 min</small></span></button>
+      <button type="button" data-modulo="m4" aria-pressed="false"><b>4</b><span>Ativos, depreciação e CPCs<small>6 aulas · 161 min</small></span></button>
+      <button type="button" data-modulo="m5" aria-pressed="false"><b>5</b><span>Fluxo de caixa, DVA e análise<small>6 aulas · 147 min</small></span></button>
+      <button type="button" data-modulo="m6" aria-pressed="false"><b>6</b><span>Prevenção à lavagem de dinheiro<small>6 aulas · 140 min</small></span></button>
+    </div>
+    <div class="aulas">
+      <section class="modulo" id="m1" aria-labelledby="h-m1">
+        <h3 id="h-m1">Módulo 1: Patrimônio e partidas dobradas</h3>
+        <p class="tema">Do zero ao balancete</p>
+        <details class="aula"><summary><span class="aula-titulo">O que é patrimônio</span><span class="aula-min">18 min</span></summary><p>Bens, direitos e obrigações em exemplos do dia a dia.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Ativo, passivo e patrimônio líquido</span><span class="aula-min">24 min</span></summary><p>Como classificar cada item e montar a equação patrimonial.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Contas e plano de contas</span><span class="aula-min">21 min</span></summary><p>Contas patrimoniais e de resultado e como se organizam.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Débito e crédito sem decoreba</span><span class="aula-min">32 min</span></summary><p>A natureza de cada conta e o caminho do recurso.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Razonetes e balancete</span><span class="aula-min">27 min</span></summary><p>Lançamentos no razonete, saldos e conferência no balancete.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Fatos contábeis</span><span class="aula-min">22 min</span></summary><p>Permutativos, modificativos e mistos, com questões.</p></details>
+      </section>
+      <section class="modulo" id="m2" aria-labelledby="h-m2">
+        <h3 id="h-m2">Módulo 2: Escrituração e mercadorias</h3>
+        <p class="tema">Registrar e apurar</p>
+        <details class="aula"><summary><span class="aula-titulo">Lançamentos no diário</span><span class="aula-min">25 min</span></summary><p>Elementos do lançamento e fórmulas de escrituração.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Competência e caixa</span><span class="aula-min">23 min</span></summary><p>Quando reconhecer receitas e despesas.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Compras e vendas</span><span class="aula-min">29 min</span></summary><p>Registro das operações, devoluções e abatimentos.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Estoques: PEPS e média ponderada</span><span class="aula-min">34 min</span></summary><p>Cálculo do custo e efeito de cada critério no lucro.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">CMV e lucro bruto</span><span class="aula-min">26 min</span></summary><p>A fórmula do custo das mercadorias vendidas passo a passo.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Tributos sobre compras e vendas</span><span class="aula-min">31 min</span></summary><p>Tributos recuperáveis e não recuperáveis nas questões.</p></details>
+      </section>
+      <section class="modulo" id="m3" aria-labelledby="h-m3">
+        <h3 id="h-m3">Módulo 3: Balanço patrimonial e DRE</h3>
+        <p class="tema">As demonstrações centrais</p>
+        <details class="aula"><summary><span class="aula-titulo">Estrutura do balanço</span><span class="aula-min">28 min</span></summary><p>Grupos e subgrupos segundo a Lei 6.404/76.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Circulante e não circulante</span><span class="aula-min">22 min</span></summary><p>Critérios de prazo e ciclo operacional.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Montagem da DRE</span><span class="aula-min">35 min</span></summary><p>Da receita bruta ao resultado do exercício.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Encerramento do exercício</span><span class="aula-min">24 min</span></summary><p>Apuração do resultado e contas que são zeradas.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Destinação do resultado</span><span class="aula-min">27 min</span></summary><p>Reservas, dividendos e a conta de lucros ou prejuízos acumulados.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">DMPL e DLPA</span><span class="aula-min">20 min</span></summary><p>O que cada demonstração mostra e como a banca compara.</p></details>
+      </section>
+      <section class="modulo" id="m4" aria-labelledby="h-m4">
+        <h3 id="h-m4">Módulo 4: Ativos, depreciação e CPCs</h3>
+        <p class="tema">Mensuração</p>
+        <details class="aula"><summary><span class="aula-titulo">Imobilizado</span><span class="aula-min">26 min</span></summary><p>Reconhecimento, custo inicial e baixa.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Depreciação, amortização e exaustão</span><span class="aula-min">30 min</span></summary><p>Diferenças, métodos e cálculo.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Intangível</span><span class="aula-min">19 min</span></summary><p>Quando reconhecer um ativo sem substância física.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Redução ao valor recuperável</span><span class="aula-min">28 min</span></summary><p>O teste de recuperabilidade explicado com números.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Provisões e passivos contingentes</span><span class="aula-min">25 min</span></summary><p>Quando registrar, divulgar ou não fazer nada.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Estrutura conceitual</span><span class="aula-min">33 min</span></summary><p>Características qualitativas e elementos das demonstrações.</p></details>
+      </section>
+      <section class="modulo" id="m5" aria-labelledby="h-m5">
+        <h3 id="h-m5">Módulo 5: Fluxo de caixa, DVA e análise</h3>
+        <p class="tema">Ler os números</p>
+        <details class="aula"><summary><span class="aula-titulo">DFC: método direto</span><span class="aula-min">29 min</span></summary><p>Entradas e saídas por atividade.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">DFC: método indireto</span><span class="aula-min">31 min</span></summary><p>Ajustes do lucro até chegar ao caixa.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Demonstração do valor adicionado</span><span class="aula-min">24 min</span></summary><p>Geração e distribuição da riqueza.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Índices de liquidez</span><span class="aula-min">22 min</span></summary><p>Corrente, seca, imediata e geral.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Endividamento e rentabilidade</span><span class="aula-min">23 min</span></summary><p>Estrutura de capital, margem e retorno.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Análise vertical e horizontal</span><span class="aula-min">18 min</span></summary><p>Comparar contas e períodos sem se perder.</p></details>
+      </section>
+      <section class="modulo" id="m6" aria-labelledby="h-m6">
+        <h3 id="h-m6">Módulo 6: Prevenção à lavagem de dinheiro</h3>
+        <p class="tema">Como a banca cobra</p>
+        <details class="aula"><summary><span class="aula-titulo">Lei 9.613/98: visão geral</span><span class="aula-min">24 min</span></summary><p>Conceito legal e pontos mais cobrados.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">O papel do COAF</span><span class="aula-min">18 min</span></summary><p>Competências da unidade de inteligência financeira.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Dever de comunicar</span><span class="aula-min">21 min</span></summary><p>Quem está obrigado a comunicar operações suspeitas.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Sinais de alerta na contabilidade</span><span class="aula-min">25 min</span></summary><p>Inconsistências que a auditoria deve investigar.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Controles internos e conformidade</span><span class="aula-min">22 min</span></summary><p>Prevenção, registro e identificação de clientes.</p></details>
+        <details class="aula"><summary><span class="aula-titulo">Questões comentadas do módulo</span><span class="aula-min">30 min</span></summary><p>Revisão do tema no formato de prova.</p></details>
+      </section>
+      <p class="sem-aula" id="semAula" hidden>Nenhuma aula da amostra tem esse termo. Tente "balanço", "estoques" ou "índices".</p>
+      <p class="contagem" id="contagemAulas" role="status"></p>
+      <button class="botao marinho" data-comprar>Quero me matricular</button>
+    </div>
+  </div>
+</section>
+
+<section class="bloco calc" id="calculadoras">
+  <h2>Faça as contas aqui mesmo</h2>
+  <p class="intro">Quatro assuntos que aparecem nas provas. Mude os valores e acompanhe o cálculo.</p>
+  <div class="abas" role="tablist" aria-label="Calculadoras">
+    <button role="tab" id="aba-juros" aria-controls="p-juros" aria-selected="true"><span data-icon="grafico"></span> Juros compostos</button>
+    <button role="tab" id="aba-dep" aria-controls="p-dep" aria-selected="false"><span data-icon="queda"></span> Depreciação</button>
+    <button role="tab" id="aba-patr" aria-controls="p-patr" aria-selected="false"><span data-icon="balanca"></span> Equação patrimonial</button>
+    <button role="tab" id="aba-plano" aria-controls="p-plano" aria-selected="false"><span data-icon="calendario"></span> Plano de estudo</button>
+  </div>
+
+  <div class="painel" id="p-juros" role="tabpanel" aria-labelledby="aba-juros">
+    <form class="campos">
+      <label>Capital (R$)<input type="number" id="jc" value="10000" min="0" step="500"></label>
+      <label>Taxa ao mês (%) <output data-para="ji"></output><input type="range" id="ji" value="1.5" min="0.1" max="10" step="0.1"></label>
+      <label>Prazo em meses <output data-para="jn"></output><input type="range" id="jn" value="24" min="1" max="60"></label>
+    </form>
+    <div class="resultado">
+      <p>Montante</p><output class="grande" id="jm"></output>
+      <p>Juros: <b id="jj"></b>. A juros simples seriam <b id="js"></b>.</p>
+      <div class="barras" id="barras" aria-hidden="true"></div>
+      <code id="jf"></code>
+    </div>
+  </div>
+
+  <div class="painel" id="p-dep" role="tabpanel" aria-labelledby="aba-dep" hidden>
+    <form class="campos">
+      <label>Custo do bem (R$)<input type="number" id="dc" value="48000" min="0" step="1000"></label>
+      <label>Valor residual (R$)<input type="number" id="dr" value="8000" min="0" step="500"></label>
+      <label>Vida útil em anos <output data-para="dv"></output><input type="range" id="dv" value="5" min="1" max="25"></label>
+      <label>Anos de uso <output data-para="du"></output><input type="range" id="du" value="2" min="0" max="25"></label>
+    </form>
+    <div class="resultado">
+      <p>Valor contábil após o uso</p><output class="grande" id="dvc"></output>
+      <p>Depreciação por ano: <b id="da"></b>. Acumulada: <b id="dac"></b>.</p>
+      <div class="medidor" aria-hidden="true"><i id="dmed"></i></div>
+      <code id="df"></code>
+    </div>
+  </div>
+
+  <div class="painel" id="p-patr" role="tabpanel" aria-labelledby="aba-patr" hidden>
+    <form class="campos">
+      <label>Ativo (R$)<input type="number" id="pa" value="150000" min="0" step="5000"></label>
+      <label>Passivo exigível (R$)<input type="number" id="pp" value="90000" min="0" step="5000"></label>
+    </form>
+    <div class="resultado">
+      <p>Patrimônio líquido</p><output class="grande" id="ppl"></output>
+      <p id="psit"></p>
+      <svg class="gangorra" viewBox="0 0 300 130" aria-hidden="true">
+        <path d="M150 55l-24 65h48z"/>
+        <g id="viga"><rect x="30" y="50" width="240" height="8" rx="4"/><circle cx="55" cy="30" r="20" class="peso-a"/><text x="55" y="36">A</text><circle cx="245" cy="30" r="20" class="peso-p"/><text x="245" y="36">P</text></g>
+      </svg>
+      <code>PL = Ativo − Passivo exigível</code>
+    </div>
+  </div>
+
+  <div class="painel" id="p-plano" role="tabpanel" aria-labelledby="aba-plano" hidden>
+    <form class="campos">
+      <label>Minutos por dia <output data-para="em"></output><input type="range" id="em" value="60" min="20" max="240" step="10"></label>
+      <label>Dias por semana <output data-para="ed"></output><input type="range" id="ed" value="5" min="1" max="7"></label>
+    </form>
+    <div class="resultado">
+      <p>Para ver as 60 horas de aula</p><output class="grande" id="es"></output>
+      <p>Previsão de término: <b id="edt"></b></p>
+      <p>Resolvendo 20 questões por dia de estudo, você faz <b id="eq"></b> questões nesse período.</p>
+      <code>semanas = 3.600 min ÷ (minutos × dias)</code>
+    </div>
+  </div>
+</section>
+
+<section class="bloco jogo">
+  <div>
+    <h2>Teste rápido: débito ou crédito?</h2>
+    <p>Cinco lançamentos. Responda e veja a explicação.</p>
+  </div>
+  <div class="cartao-jogo">
+    <p class="jogo-placar"><span id="jogoPasso"></span><span>Acertos: <b id="jogoPontos">0</b></span></p>
+    <p class="jogo-pergunta" id="jogoPergunta" aria-live="polite"></p>
+    <div class="jogo-botoes"><button class="botao debito" data-resp="D">Débito</button><button class="botao credito" data-resp="C">Crédito</button></div>
+    <p class="jogo-retorno" id="jogoRetorno" aria-live="polite"></p>
+    <button class="botao pequeno" id="jogoProximo" hidden>Próximo lançamento</button>
+  </div>
+</section>
+
+<section class="bloco areas" id="areas">
+  <h2>Onde a Contabilidade costuma cair</h2>
+  <p class="intro">Exemplos de áreas. O conteúdo de cada prova muda, então confira sempre o edital.</p>
+  <ul class="faixas-area">
+    <li tabindex="0"><span data-icon="grafico"></span><h3>Área fiscal</h3><p>Contabilidade geral e avançada, com bastante cálculo de resultado e análise.</p></li>
+    <li tabindex="0"><span data-icon="balanca"></span><h3>Controle</h3><p>Tribunais de contas e controladorias, com atenção às demonstrações e aos CPCs.</p></li>
+    <li tabindex="0"><span data-icon="pasta"></span><h3>Tribunais</h3><p>Cargos das áreas contábil e administrativa pedem a base bem firme.</p></li>
+    <li tabindex="0"><span data-icon="escudo"></span><h3>Perícia policial</h3><p>Análise de documentos e demonstrações, com a legislação do edital.</p></li>
+  </ul>
+</section>
+
+<section class="bloco professor" id="professor">
+  <figure class="retrato">
+    <picture><source srcset="assets/prof-sentado.webp" type="image/webp"><img src="assets/prof-sentado.png" width="628" height="745" loading="lazy" alt="Professor Georg Barros sentado, de camiseta preta, sorrindo"></picture>
+  </figure>
+  <div>
+    <h2>Quem ensina: Georg Barros</h2>
+    <p class="bio">Contador de formação e professor universitário, apaixonado pelo setor fiscal e por lecionar.</p>
+    <ul class="fatos">
+      <li><span data-icon="diploma"></span> Formado em Contabilidade</li>
+      <li><span data-icon="usuario"></span> Professor universitário</li>
+      <li><span data-icon="grafico"></span> Empreende desde os 18 anos</li>
+      <li><span data-icon="pasta"></span> Sócio da B2 Consult, assessoria contábil e empresarial</li>
+      <li><span data-icon="livro"></span> Gosta de ler e ver documentários</li>
+      <li><span data-icon="basquete"></span> Amante do basquete</li>
+    </ul>
+    <button class="botao" data-comprar>Estudar com o professor</button>
+  </div>
+</section>
+
+<section class="comunidade" id="comunidade">
+  <div>
+    <h2>Bônus: vídeos da comunidade no YouTube</h2>
+    <p>Quem se matricula pela promoção do final da página, dentro do prazo, também recebe acesso aos vídeos da comunidade. O link chega depois da confirmação da compra.</p>
+    <ul class="marcados">
+      <li><span data-icon="check"></span> Conteúdo extra além das aulas do curso</li>
+      <li><span data-icon="check"></span> Revisões para assistir quando quiser</li>
+    </ul>
+    <a class="botao" href="#fim">Quero este bônus</a>
+  </div>
+  <div class="telas-yt" aria-hidden="true">
+    <span><i data-icon="play"></i><b>Revisão de véspera</b></span>
+    <span><i data-icon="play"></i><b>Questões comentadas</b></span>
+    <span><i data-icon="play"></i><b>Dúvidas da turma</b></span>
+  </div>
+</section>
+
+<section class="bloco gelo" id="alunos">
+  <h2>O que os alunos comentam</h2>
+  <p class="aviso-demo">Depoimentos, nomes e notas fictícios, só para demonstrar o layout.</p>
+  <div class="carrossel" id="carrossel" tabindex="0" aria-label="Comentários de alunos"></div>
+  <div class="carrossel-controles">
+    <button data-rolar="-1" aria-label="Comentário anterior"><span data-icon="esquerda"></span></button>
+    <button data-rolar="1" aria-label="Próximo comentário"><span data-icon="direita"></span></button>
+  </div>
+  <form class="comentar" id="formComentario">
+    <label for="novoComentario">Deixe um comentário de teste (aparece só no seu navegador)</label>
+    <div><input id="novoComentario" maxlength="200" required placeholder="O que achou da aula?"><button class="botao pequeno">Publicar comentário</button></div>
+  </form>
+</section>
+
+<section class="oferta" id="oferta">
+  <div class="oferta-texto">
+    <h2>Matrícula com desconto</h2>
+    <ul class="marcados">
+      <li><span data-icon="check"></span> 120 aulas e 60 horas de conteúdo</li>
+      <li><span data-icon="check"></span> Mais de 2.400 questões comentadas</li>
+      <li><span data-icon="check"></span> 18 simulados cronometrados</li>
+      <li><span data-icon="presente"></span> Bônus: mapa mental dos CPCs</li>
+      <li><span data-icon="presente"></span> Bônus: caderno de fórmulas</li>
+      <li><span data-icon="escudo"></span> Reembolso em até 7 dias</li>
+    </ul>
+  </div>
+  <div class="recibo">
+    <p data-estado="ativa">De <s data-preco="cheio"></s> por</p>
+    <p data-estado="expirada" hidden>Preço do curso</p>
+    <p class="preco" data-preco="atual"></p>
+    <p>ou <b data-preco="parcela"></b> sem juros</p>
+    <p data-estado="ativa" class="economia">Você economiza <b data-preco="economia"></b></p>
+    <div class="relogio escuro" data-relogio data-estado="ativa"></div>
+    <button class="botao grande" data-comprar><span data-icon="carrinho"></span> Comprar o curso</button>
+    <p class="nota"><span data-icon="cadeado"></span> Página de demonstração: nenhuma cobrança é feita.</p>
+  </div>
+</section>
+
+<section class="bloco duvidas" id="duvidas">
+  <div class="duvidas-texto">
+  <h2>Dúvidas frequentes</h2>
+  <div class="faq">
+    <details><summary>Preciso já saber Contabilidade para começar?</summary><p>Não. O primeiro módulo parte do zero, com patrimônio, contas, débito e crédito.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>O acesso é de 12 meses a partir da confirmação da compra.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você pode pedir o reembolso em até 7 dias após a compra.</p></details>
+    <details><summary>Como recebo os vídeos da comunidade no YouTube?</summary><p>O acesso é um bônus de quem se matricula pela promoção do final da página, dentro do prazo. O link é enviado após a confirmação da compra.</p></details>
+    <details><summary>Como funciona o prazo da oferta?</summary><p>O desconto vale até as 23h59 do dia seguinte à sua primeira visita. O prazo é ligado ao seu endereço IP e não recomeça quando a página é recarregada.</p></details>
+  </div>
+  </div>
+  <figure class="retrato">
+    <picture><source srcset="assets/prof-camisa.webp" type="image/webp"><img src="assets/prof-camisa.png" width="585" height="690" loading="lazy" alt="Professor Georg Barros de camisa branca, apoiado no encosto de uma cadeira"></picture>
+  </figure>
+</section>
+
+<section class="fim" id="fim">
+  <div class="logo-final"><img src="assets/logo.png" width="263" height="67" loading="lazy" alt="Professor Georg Barros"></div>
+  <div data-estado="ativa">
+    <h2>Você chegou até o fim: desconto a mais e bônus</h2>
+    <p>Matrícula por <b data-preco="final"></b> com acesso aos vídeos da comunidade no YouTube, até o fim do seu prazo.</p>
+    <button class="botao marinho grande" data-promo-final><span data-icon="presente"></span> Quero o desconto e o bônus</button>
+  </div>
+  <div data-estado="expirada" hidden>
+    <h2>Ainda dá para começar hoje</h2>
+    <button class="botao marinho grande" data-comprar>Comprar o curso</button>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <img src="assets/logo-branca.png" width="263" height="67" loading="lazy" alt="Professor Georg Barros">
+  <p>Curso Auditor Fiscal e Controladoria. Página de demonstração.</p>
+  <p>Conteúdo educacional de Contabilidade. Não há promessa de aprovação.</p>
+  <p>Para o prazo da oferta, usamos o seu endereço IP somente em formato embaralhado (hash).</p>
+</footer>
+
+<div class="barra-movel" id="barraMovel">
+  <div><small data-estado="ativa">Oferta por</small><b data-preco="atual"></b></div>
+  <button class="botao pequeno" data-comprar>Comprar o curso</button>
+</div>
+
+<dialog id="modalVideo" class="modal modal-video" aria-labelledby="tituloVideo">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <h2 id="tituloVideo">Chamada do curso</h2>
+  <div class="tela" id="telaVideo"></div>
+  <div class="modal-rodape">
+    <p><span data-estado="ativa">Desconto termina em</span><span data-estado="expirada" hidden>O prazo do desconto terminou</span></p>
+    <div class="relogio escuro" data-relogio></div>
+    <button class="botao" data-comprar>Quero me matricular</button>
+  </div>
+</dialog>
+
+<dialog id="modalFunil" class="modal" aria-labelledby="tituloFunil">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <div id="funil"></div>
+</dialog>
+
+<dialog id="modalFim" class="modal modal-fim" aria-labelledby="tituloModalFim">
+  <button class="fechar" data-fechar aria-label="Fechar">×</button>
+  <div class="fim-foto">
+    <picture><source srcset="assets/prof-notebook.webp" type="image/webp"><img src="assets/prof-notebook.png" width="598" height="772" loading="lazy" alt=""></picture>
+  </div>
+  <div class="fim-corpo">
+    <h2 id="tituloModalFim">Você chegou até aqui!</h2>
+    <p>Quem vai até o fim leva um desconto a mais e um bônus.</p>
+    <p class="de-por">De <s data-preco="oferta"></s> por <b data-preco="final"></b></p>
+    <p class="bonus-yt"><span data-icon="presente"></span> Acesso aos vídeos da comunidade no YouTube</p>
+    <div class="relogio escuro" data-relogio></div>
+    <button class="botao grande" data-promo-final>Quero o desconto e o bônus</button>
+    <button class="link-recusar" data-fechar>Agora não</button>
+  </div>
+</dialog>
+
+<noscript><p class="aviso-demo">Ative o JavaScript para usar as calculadoras e ver o prazo da oferta.</p></noscript>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="efeitos.js"></script>
+</body>
+</html>

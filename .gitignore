@@ -1,0 +1,7 @@
+# dados de visitantes e chave local: nunca publicar
+data/
+.claude/
+.vercel
+.env*
+node_modules/
+*.log
