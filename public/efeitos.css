@@ -284,3 +284,75 @@ main,.rodape{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){
   .botao::after,.onda{display:none}
 }
+
+/* ---------- Conteúdo dos cursos MEI e Simples ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.chips li{padding:7px 14px;border-radius:999px;border:1px solid #ffffff59;color:#fff;font-weight:700;font-size:.9rem}
+.heroi .acoes .botao.vazado{border-color:#fff}
+
+.cursos .intro{margin-bottom:0}
+.cursos-dois{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.curso-dest{display:flex;flex-direction:column;gap:6px;padding:36px;border-radius:20px;background:var(--marinho);color:var(--texto-claro)}
+.curso-dest:nth-child(2){background:var(--marinho-2)}
+.curso-dest h3{color:#fff;font-size:clamp(1.5rem,2.6vw,2rem);margin:0 0 6px}
+.curso-dest p{margin:0}
+.curso-dest .marcados{margin:14px 0}
+.curso-dest .marcados [data-icon]{color:var(--laranja-claro)}
+.curso-dest .data-lanc{display:flex;align-items:center;gap:10px;font-weight:700;color:#fff;margin:auto 0 18px;padding-top:6px}
+.curso-dest .data-lanc [data-icon]{color:var(--laranja-claro)}
+.curso-dest .botao{align-self:flex-start}
+
+.beneficios .fatos{grid-template-columns:1fr 1fr;gap:0 48px;margin-top:34px}
+.beneficios .fatos li{align-items:flex-start;padding:22px 0}
+.beneficios .fatos li b{display:block;color:var(--marinho);margin-bottom:2px}
+
+.instituicoes-titulo{font-weight:700;color:var(--marinho);margin:30px 0 10px}
+.instituicoes{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 28px;padding:0}
+.instituicoes li{padding:7px 16px;border-radius:8px;background:var(--gelo);color:var(--marinho);font-weight:700;font-size:.95rem}
+.redes{display:flex;flex-wrap:wrap;gap:12px}
+.comunidade .redes{margin-top:6px}
+.comunidade .botao.vazado:hover{color:var(--marinho)}
+.redes-rodape a{color:#fff;text-underline-offset:3px}
+
+select{width:100%;margin-top:8px;padding:12px;border:2px solid var(--linha);border-radius:8px;background:#fff;color:var(--texto);font:inherit}
+
+/* marca dos 28% (Fator R) e do limite (MEI) sobre a barra */
+.medidor{position:relative}
+.medidor::after{content:'';position:absolute;top:0;bottom:0;left:var(--marca,100%);width:3px;background:#fff;opacity:.9}
+
+/* depoimentos em imagem */
+.depoimento .avatar{object-fit:cover;background:var(--marinho)}
+.depoimento figcaption small{display:block;font-weight:400;color:var(--texto)}
+.depoimento .print{display:block;width:100%;height:auto;margin-top:16px;border-radius:12px;background:#0b141a}
+
+/* duas ofertas lado a lado */
+.oferta-dupla{display:block;text-align:center}
+.oferta-dupla .oferta-topo{max-width:680px;margin:0 auto 40px}
+.oferta-dupla .oferta-topo p{color:var(--texto-claro)}
+.oferta-dupla .oferta-topo .relogio{justify-content:center;margin-top:20px}
+.oferta-cursos{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;text-align:center}
+.oferta-cursos .recibo{display:flex;flex-direction:column;align-items:center;padding:34px 28px}
+.oferta-cursos .recibo h3{color:var(--marinho);margin:4px 0 8px;font-size:clamp(1.35rem,2.4vw,1.8rem)}
+.oferta-cursos .recibo .preco{font-size:clamp(3rem,6vw,4.4rem)}
+.selo-lanc{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--gelo);color:var(--marinho);font-weight:700;font-size:.85rem}
+.oferta-cursos .recibo.destaque{box-shadow:0 0 0 4px var(--laranja),0 30px 60px -25px #000b}
+.lista-recibo{list-style:none;margin:18px 0 22px;padding:0;text-align:left;width:100%}
+.lista-recibo li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--linha);line-height:1.4}
+.lista-recibo [data-icon]{flex:none;margin-top:2px;color:var(--credito)}
+.lista-recibo li:nth-last-child(-n+2) [data-icon]{color:var(--laranja-texto)}
+.oferta-cursos .recibo .botao{margin-top:auto}
+.nota-oferta{justify-content:center;margin-top:28px}
+
+.modal .botao.vazado-escuro{background:transparent;border-color:var(--marinho);color:var(--marinho);margin-top:10px}
+.modal .botao.vazado-escuro:hover{background:var(--marinho);color:#fff}
+.fim .acoes{justify-content:center}
+
+@media (max-width:960px){
+  .cursos-dois,.oferta-cursos{grid-template-columns:1fr}
+  .beneficios .fatos{grid-template-columns:1fr}
+  .curso-dest{padding:28px}
+}
+@media (max-width:620px){
+  .oferta-cursos .recibo{padding:28px 20px}
+  .curso-dest .botao,.redes .botao,.fim .acoes .botao{width:100%}
+}

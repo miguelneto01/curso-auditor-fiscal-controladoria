@@ -30,7 +30,9 @@ const ICONES = {
   diploma: '<path d="M2 9l10-5 10 5-10 5zM6 11.500V17c3.500 3 8.500 3 12 0v-5.500M22 9v6"/>',
   pasta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
   livro: '<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>',
-  basquete: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 5c4 4 4 10 0 14M19 5c-4 4-4 10 0 14"/>'
+  basquete: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 5c4 4 4 10 0 14M19 5c-4 4-4 10 0 14"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>',
+  youtube: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/>'
 };
 const svg = nome => `<svg class="icone" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome].replace(/<(path|rect|circle)/g, '<$1 pathLength="1"')}</svg>`;
 
@@ -124,14 +126,14 @@ function tique() {
   if ((resta === 0) !== expirada) { expirada = resta === 0; atualizarPrecos(); }
 }
 
-const precoCurso = () => expirada ? C.precos.cheio : promoFinal ? C.precos.finalDaPagina : C.precos.oferta;
+// promoFinal guarda o curso que levou o desconto da última chamada ('mei', 'simples' ou null)
+const precoCurso = id => { const c = C.cursos[id]; return expirada ? c.cheio : promoFinal === id ? c.final : c.oferta; };
 
 function atualizarPrecos() {
-  const p = C.precos, atual = precoCurso();
-  const textos = {
-    cheio: curto(p.cheio), oferta: curto(p.oferta), atual: curto(atual), final: curto(p.finalDaPagina),
-    parcela: `${C.parcelas}x de ${brl(atual / C.parcelas)}`, economia: curto(p.cheio - atual)
-  };
+  const textos = {};
+  Object.entries(C.cursos).forEach(([id, c]) => Object.assign(textos, {
+    [id + '-cheio']: curto(c.cheio), [id + '-oferta']: curto(c.oferta), [id + '-atual']: curto(precoCurso(id)), [id + '-final']: curto(c.final)
+  }));
   $$('[data-preco]').forEach(el => el.textContent = textos[el.dataset.preco]);
   $$('[data-estado]').forEach(el => el.hidden = (el.dataset.estado === 'expirada') !== expirada);
   $$('[data-relogio]').forEach(el => el.hidden = expirada);
@@ -187,11 +189,13 @@ $$('dialog').forEach(d => d.addEventListener('click', e => {
   }
 }));
 
-/* ---------- Funil: upsell -> downsell -> resumo ---------- */
+/* ---------- Funil: upsell (o outro curso) -> downsell (planilhas) -> resumo ---------- */
 const funil = $('#funil');
+let cursoEscolhido = 'mei';
+const outroCurso = () => (cursoEscolhido === 'mei' ? 'simples' : 'mei');
 const EXTRAS = {
-  upsell: { nome: 'Mentoria em grupo e simulados extras', preco: () => C.precos.upsell },
-  downsell: { nome: 'Caderno de simulados extras', preco: () => C.precos.downsell }
+  upsell: { nome: () => C.cursos[outroCurso()].nome, preco: () => C.cursos[outroCurso()].combo },
+  downsell: { nome: () => C.extra.nome, preco: () => C.extra.preco }
 };
 function tela_(html) {
   funil.innerHTML = html;
@@ -208,12 +212,18 @@ const telaOferta = (titulo, texto, itens, preco, aceitar, recusar) => `
   <button class="link-recusar" data-passo="${recusar.passo}">${recusar.texto}</button>`;
 
 const PASSOS = {
-  upsell: () => tela_(telaOferta('Quer acelerar a sua preparação?', 'Antes de finalizar, você pode somar este extra ao curso:',
-    ['4 encontros de mentoria em grupo', '10 simulados extras com ranking', 'Correção comentada em vídeo'],
-    C.precos.upsell, { passo: 'com-upsell', texto: 'Adicionar a mentoria' }, { passo: 'downsell', texto: 'Não quero a mentoria' })),
-  downsell: () => tela_(telaOferta('Que tal só os simulados?', 'Uma opção menor, para treinar sem a mentoria:',
-    ['10 simulados extras em PDF', 'Gabarito comentado'],
-    C.precos.downsell, { passo: 'com-downsell', texto: 'Adicionar os simulados' }, { passo: 'sem-extra', texto: 'Continuar só com o curso' })),
+  upsell: () => {
+    const o = C.cursos[outroCurso()];
+    const itens = outroCurso() === 'mei'
+      ? ['30 horas de aulas gravadas', 'IA para a assessoria mensal do MEI', 'Planilha de controle de faturamento do MEI']
+      : ['40 horas de aulas gravadas', 'IA para tirar dúvidas do Simples Nacional', 'Planilha de controle do Fator R'];
+    tela_(telaOferta('Leve também o outro curso', `Você escolheu ${C.cursos[cursoEscolhido].nome}. Por um preço especial, dá para somar:`,
+      [`<b>${o.nome}</b>`, ...itens, `Acesso liberado em ${o.lancamento}`],
+      o.combo, { passo: 'com-upsell', texto: 'Adicionar o outro curso' }, { passo: 'downsell', texto: 'Não quero o outro curso' }));
+  },
+  downsell: () => tela_(telaOferta('Que tal só os materiais de apoio?', 'Uma opção menor, para praticar com modelos prontos:',
+    ['Planilhas editáveis', 'Checklists de rotina', 'Exercícios para reforçar o aprendizado'],
+    C.extra.preco, { passo: 'com-downsell', texto: 'Adicionar os materiais' }, { passo: 'sem-extra', texto: 'Continuar só com o curso' })),
   'com-upsell': () => resumo('upsell'),
   'com-downsell': () => resumo('downsell'),
   'sem-extra': () => resumo(null),
@@ -227,38 +237,47 @@ const PASSOS = {
 let extraEscolhido = null;
 function resumo(extra) {
   extraEscolhido = extra;
-  const base = precoCurso(), adicional = extra ? EXTRAS[extra].preco() : 0, total = base + adicional;
+  const base = precoCurso(cursoEscolhido), adicional = extra ? EXTRAS[extra].preco() : 0, total = base + adicional;
+  const parcelas = C.cursos[cursoEscolhido].parcelas;
   tela_(`<h2 id="tituloFunil">Resumo do pedido</h2>
     <table class="resumo">
-      <tr><td>Curso de Contabilidade para Concursos</td><td>${brl(base)}</td></tr>
-      ${extra ? `<tr><td>${EXTRAS[extra].nome}</td><td>${brl(adicional)}</td></tr>` : ''}
-      ${promoFinal && !expirada ? '<tr><td>Bônus: vídeos da comunidade no YouTube</td><td>Incluído</td></tr>' : ''}
+      <tr><td>${C.cursos[cursoEscolhido].nome}</td><td>${brl(base)}</td></tr>
+      ${extra ? `<tr><td>${EXTRAS[extra].nome()}</td><td>${brl(adicional)}</td></tr>` : ''}
+      ${promoFinal === cursoEscolhido && !expirada ? '<tr><td>Bônus: vídeos da comunidade no YouTube</td><td>Incluído</td></tr>' : ''}
       <tr><th>Total</th><th>${brl(total)}</th></tr>
     </table>
-    <p>ou ${C.parcelas}x de ${brl(total / C.parcelas)}</p>
+    <p>Pagamento à vista ou parcelado em até ${parcelas}x.</p>
     <button class="botao grande" data-passo="pagar">Ir para o pagamento</button>`);
 }
 PASSOS.pagar = () => {
-  const tipo = expirada ? 'cheio' : promoFinal ? 'final' : 'oferta';
-  const link = (C.checkout || {})[extraEscolhido ? `${tipo}_${extraEscolhido}` : tipo];
+  const tipo = expirada ? 'cheio' : promoFinal === cursoEscolhido ? 'final' : 'oferta';
+  const link = ((C.checkout || {})[cursoEscolhido] || {})[extraEscolhido ? `${tipo}_${extraEscolhido}` : tipo];
   if (link) location.assign(link); else PASSOS.finalizar();
 };
 funil.addEventListener('click', e => {
   const b = e.target.closest('[data-passo]');
   if (b) PASSOS[b.dataset.passo]();
 });
-async function comprar() {
+async function comprar(curso) {
+  // botão sem curso definido: só leva a pessoa para a escolha dos cursos
+  if (!C.cursos[curso]) {
+    $$('dialog[open]').forEach(d => d.close());
+    $('#oferta').scrollIntoView({ behavior: semMovimento ? 'auto' : 'smooth' });
+    return;
+  }
   await prazoPronto;
+  cursoEscolhido = curso;
   [modalVideo, modalFim].forEach(m => m.open && m.close());
   if (!modalFunil.open) modalFunil.showModal();
   PASSOS.upsell();
 }
-$$('[data-comprar]').forEach(b => b.addEventListener('click', comprar));
+$$('[data-comprar]').forEach(b => b.addEventListener('click', () => comprar(b.dataset.comprar)));
 
 $$('[data-promo-final]').forEach(b => b.addEventListener('click', async () => {
   await prazoPronto;
-  if (!expirada) { promoFinal = true; atualizarPrecos(); }
-  await comprar();
+  const curso = b.dataset.promoFinal;
+  if (!expirada) { promoFinal = curso; atualizarPrecos(); }
+  await comprar(curso);
   if (!expirada) confete();
 }));
 
@@ -319,65 +338,79 @@ abas.forEach((a, i) => {
 const val = id => Math.max(0, Number($('#' + id).value) || 0);
 const mostra = (id, v, f = brl) => animarNumero($('#' + id), v, f);
 const rotulo = (id, t) => $(`output[data-para="${id}"]`).textContent = t;
+const pct = (v, casas = 2) => (v * 100).toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: casas }) + '%';
 
-$('#barras').innerHTML = '<i></i>'.repeat(12);
-function calcJuros() {
-  const c = val('jc'), taxa = val('ji'), n = val('jn'), i = taxa / 100;
-  const m = c * Math.pow(1 + i, n);
-  rotulo('ji', taxa.toLocaleString('pt-BR') + '%'); rotulo('jn', n);
-  mostra('jm', m); mostra('jj', m - c); mostra('js', c * i * n);
-  $$('#barras i').forEach((b, k) => b.style.height = (m ? c * Math.pow(1 + i, n * (k + 1) / 12) / m * 100 : 0) + '%');
-  $('#jf').textContent = `M = ${brl(c)} × (1 + ${i.toLocaleString('pt-BR', { maximumFractionDigits: 4 })})^${n}`;
+/* Simples Nacional, Anexos III e V (LC 123/2006): [teto da faixa, alíquota nominal, valor a deduzir] */
+const ANEXOS = {
+  III: [[180000, .06, 0], [360000, .112, 9360], [720000, .135, 17640], [1800000, .16, 35640], [3600000, .21, 125640], [4800000, .33, 648000]],
+  V: [[180000, .155, 0], [360000, .18, 4500], [720000, .195, 9900], [1800000, .205, 17100], [3600000, .23, 62100], [4800000, .305, 540000]]
+};
+const aliquotaEfetiva = (anexo, rbt12) => {
+  const faixa = ANEXOS[anexo].find(f => rbt12 <= f[0]) || ANEXOS[anexo][5];
+  return rbt12 > 0 ? Math.max(0, (rbt12 * faixa[1] - faixa[2]) / rbt12) : faixa[1];
+};
+function calcFator() {
+  const rbt = val('fr'), folha = val('ff'), mes = val('fm');
+  const fator = rbt ? folha / rbt : 0, anexo = fator >= .28 ? 'III' : 'V', outro = anexo === 'III' ? 'V' : 'III';
+  const ef = aliquotaEfetiva(anexo, rbt), efOutro = aliquotaEfetiva(outro, rbt);
+  mostra('fdas', mes * ef);
+  $('#ffat').textContent = pct(fator, 1);
+  $('#fanx').textContent = 'Anexo ' + anexo;
+  $('#fef').textContent = pct(ef);
+  $('#fmed').style.width = Math.min(fator / .4, 1) * 100 + '%';
+  $('#fmed').parentElement.style.setProperty('--marca', '70%'); // 28% fica em 70% da barra (28/40)
+  const dif = mes * (efOutro - ef);
+  $('#fcomp').textContent = rbt > 4800000
+    ? 'Receita acima de R$ 4,8 milhões: acima do limite do Simples Nacional, esta conta não se aplica.'
+    : dif > 0 ? `Pelo Anexo ${outro} a guia seria ${brl(mes * efOutro)}: ${brl(dif)} a mais.`
+    : dif < 0 ? `Pelo Anexo ${outro} a guia seria ${brl(mes * efOutro)}: ${brl(-dif)} a menos, mas o Fator R define o anexo.` : '';
+  $('#ffor').textContent = `Fator R = folha ÷ receita (12 meses). Com 28% ou mais, Anexo III. Alíquota efetiva = (RBT12 × alíquota − parcela a deduzir) ÷ RBT12`;
 }
-function calcDep() {
-  const custo = val('dc'), residual = Math.min(val('dr'), custo), vida = val('dv'), uso = val('du');
-  const anual = (custo - residual) / vida;
-  const acumulada = anual * Math.min(uso, vida);
-  rotulo('dv', vida); rotulo('du', uso);
-  mostra('dvc', custo - acumulada); mostra('da', anual); mostra('dac', acumulada);
-  $('#dmed').style.width = (custo ? (custo - acumulada) / custo * 100 : 0) + '%';
-  $('#df').textContent = val('dr') > custo
-    ? 'O valor residual não pode passar do custo. Usamos o custo como residual.'
-    : `Quota anual = (${brl(custo)} − ${brl(residual)}) ÷ ${vida}`;
-}
-function calcPatr() {
-  const a = val('pa'), p = val('pp'), pl = a - p;
-  mostra('ppl', pl);
-  $('#psit').textContent = pl > 0 ? 'Situação líquida positiva: o ativo supera o passivo exigível.'
-    : pl < 0 ? 'Passivo a descoberto: as obrigações superam o ativo.'
-    : 'Situação líquida nula: ativo igual ao passivo exigível.';
-  const inclina = Math.max(-14, Math.min(14, (p - a) / Math.max(a, p, 1) * 30));
-  $('#viga').style.transform = `rotate(${inclina}deg)`;
+const LIMITE_MEI_MES = 6750; // R$ 81.000 por ano
+function calcMei() {
+  const fat = val('mf'), meses = val('mn'), limite = LIMITE_MEI_MES * meses, tolerancia = limite * 1.2;
+  rotulo('mn', meses);
+  const sit = fat <= limite ? 'Dentro do limite' : fat <= tolerancia ? 'Acima do limite (até 20%)' : 'Acima de 20% do limite';
+  $('#msit').textContent = sit;
+  $('#mdet').textContent = fat <= limite
+    ? `Ainda cabem ${brl(limite - fat)} de faturamento no ano. Média mensal permitida: ${brl(LIMITE_MEI_MES)}.`
+    : fat <= tolerancia
+      ? `Excesso de ${brl(fat - limite)}. Em regra, o MEI segue neste ano com recolhimento sobre o excedente e muda de regime no ano seguinte.`
+      : `Excesso de ${brl(fat - limite)}, mais de 20% acima. Em regra, o desenquadramento vale desde o início do ano, com impacto nos tributos.`;
+  $('#mmed').style.width = Math.min(fat / (limite * 1.2 || 1), 1) * 100 + '%';
+  $('#mmed').parentElement.style.setProperty('--marca', '83.3%'); // o limite fica em 1/1,2 da barra
+  $('#mfor').textContent = `Limite do ano = ${brl(LIMITE_MEI_MES)} × ${meses} ${meses === 1 ? 'mês' : 'meses'} = ${brl(limite)}`;
 }
 function calcPlano() {
-  const min = val('em'), dias = val('ed');
-  const diasDeEstudo = Math.ceil(3600 / min);
-  const semanas = Math.ceil(diasDeEstudo / dias);
+  const horas = val('ec'), min = val('em'), dias = val('ed');
+  const minutosTotais = horas * 60, diasDeEstudo = Math.ceil(minutosTotais / min), semanas = Math.ceil(diasDeEstudo / dias);
   rotulo('em', min + ' min'); rotulo('ed', dias);
   mostra('es', semanas, v => `${Math.round(v)} ${Math.round(v) === 1 ? 'semana' : 'semanas'}`);
   const fim = new Date(); fim.setDate(fim.getDate() + semanas * 7);
   $('#edt').textContent = fim.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
-  mostra('eq', diasDeEstudo * 20, v => Math.round(v).toLocaleString('pt-BR'));
+  $('#ehs').textContent = (min * dias / 60).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' h';
+  $('#epf').textContent = `semanas = ${horas} h × 60 ÷ (${min} min × ${dias} dias)`;
 }
-[['p-juros', calcJuros], ['p-dep', calcDep], ['p-patr', calcPatr], ['p-plano', calcPlano]].forEach(([id, fn]) => {
+[['p-fator', calcFator], ['p-mei', calcMei], ['p-plano', calcPlano]].forEach(([id, fn]) => {
   const painel = $('#' + id);
   painel.addEventListener('input', fn);
+  painel.addEventListener('change', fn);
   $('form', painel).addEventListener('submit', e => e.preventDefault());
   fn();
 });
 
-/* ---------- Jogo débito x crédito ---------- */
+/* ---------- Jogo verdadeiro ou falso ---------- */
 const QUESTOES = [
-  ['A empresa recebeu dinheiro de uma venda à vista. A conta Caixa é lançada a...', 'D', 'Caixa é ativo. Ativo que aumenta é debitado.'],
-  ['A empresa comprou mercadoria a prazo. A conta Fornecedores é lançada a...', 'C', 'Fornecedores é passivo. Passivo que aumenta é creditado.'],
-  ['Os sócios integralizaram capital. A conta Capital Social é lançada a...', 'C', 'Capital Social é patrimônio líquido, que aumenta a crédito.'],
-  ['A empresa reconheceu a despesa de aluguel do mês. A conta Despesa de Aluguel é lançada a...', 'D', 'Despesas são registradas a débito.'],
-  ['A empresa pagou um empréstimo. A conta Banco é lançada a...', 'C', 'Banco é ativo. Ativo que diminui é creditado.']
+  ['O MEI pode faturar até R$ 81.000 por ano.', 'D', 'Verdadeiro. Esse é o limite anual de faturamento do Microempreendedor Individual.'],
+  ['Toda empresa do Simples Nacional paga o imposto pela mesma tabela.', 'C', 'Falso. A atividade define o anexo, e a receita define a faixa.'],
+  ['O Fator R compara a folha de pagamento com a receita bruta, ambas dos últimos 12 meses.', 'D', 'Verdadeiro. O resultado ajuda a definir o anexo de algumas atividades.'],
+  ['Com Fator R de 28% ou mais, a empresa da regra do Fator R tende ao Anexo III, de alíquota menor.', 'D', 'Verdadeiro. Abaixo de 28%, ela cai no Anexo V.'],
+  ['O MEI pode ter quantos funcionários quiser.', 'C', 'Falso. A regra geral permite no máximo um empregado.']
 ];
 let passo = 0, pontos = 0;
 const botoesResp = $$('[data-resp]'), proximo = $('#jogoProximo'), retorno = $('#jogoRetorno');
 function mostrarQuestao() {
-  $('#jogoPasso').textContent = `Lançamento ${passo + 1} de ${QUESTOES.length}`;
+  $('#jogoPasso').textContent = `Afirmação ${passo + 1} de ${QUESTOES.length}`;
   $('#jogoPergunta').textContent = QUESTOES[passo][0];
   $('#jogoPontos').textContent = pontos;
   retorno.textContent = ''; retorno.className = 'jogo-retorno';
@@ -391,7 +424,7 @@ botoesResp.forEach(b => b.addEventListener('click', () => {
   retorno.textContent = `${acertou ? 'Acertou.' : 'Não foi dessa vez.'} ${porque}`;
   retorno.className = 'jogo-retorno ' + (acertou ? 'certo' : 'errado');
   botoesResp.forEach(x => x.disabled = true);
-  proximo.textContent = passo === QUESTOES.length - 1 ? 'Ver resultado' : 'Próximo lançamento';
+  proximo.textContent = passo === QUESTOES.length - 1 ? 'Ver resultado' : 'Próxima afirmação';
   proximo.hidden = false;
 }));
 let fimDoJogo = false;
@@ -402,7 +435,7 @@ proximo.addEventListener('click', () => {
   $('#jogoPasso').textContent = 'Resultado';
   $('#jogoPergunta').textContent = `Você acertou ${pontos} de ${QUESTOES.length}.`;
   retorno.className = 'jogo-retorno';
-  retorno.textContent = pontos >= 4 ? 'Boa base. O curso leva você até as questões de banca.' : 'O módulo 1 resolve isso desde o começo.';
+  retorno.textContent = pontos >= 4 ? 'Você já tem boa base. Os cursos levam isso para a rotina do escritório.' : 'Os cursos explicam cada ponto com exemplos práticos.';
   proximo.textContent = 'Jogar de novo';
   if (pontos === QUESTOES.length) confete();
 });
@@ -423,51 +456,27 @@ function lancar() {
 }
 if (semMovimento) LANC.forEach(lancar); else { lancar(); setInterval(lancar, 1700); }
 
-/* ---------- Comentários ---------- */
+/* ---------- Depoimentos (prints de mensagens de alunos) ---------- */
+// [nome, arquivo, largura do print, altura do print]
 const DEPOIMENTOS = [
-  ['Aluna fictícia Ana', 'Finalmente entendi por que o caixa é debitado quando entra dinheiro.', 24],
-  ['Aluno fictício Bruno', 'As questões comentadas mostram exatamente onde eu errava.', 18],
-  ['Aluna fictícia Carla', 'A aula de DRE ficou clara. Refiz o balanço sozinha no mesmo dia.', 31],
-  ['Aluno fictício Diego', 'Estudo no ônibus, uma aula por vez. O material em PDF ajuda muito.', 12],
-  ['Aluna fictícia Elaine', 'Os simulados com cronômetro me ensinaram a controlar o tempo.', 27],
-  ['Aluno fictício Felipe', 'Gostei do módulo de auditoria, nunca tinha visto explicado assim.', 15]
+  ['Leticia Kelly', 1, 299, 298], ['Ana Paula', 2, 296, 335], ['Roberio Santiago', 3, 307, 276], ['Sarah Bernardo', 4, 308, 243],
+  ['Jaqueline Oliveira', 5, 301, 259], ['Anara Lima', 6, 287, 219], ['Pedro Olavo', 7, 302, 175]
 ];
 const carrossel = $('#carrossel');
-function cartao([nome, texto, curtidas], foto) {
+DEPOIMENTOS.forEach(([nome, n, w, h]) => {
   const f = document.createElement('figure');
   f.className = 'depoimento';
-  f.innerHTML = `<figcaption><span class="avatar"></span><span class="nome"></span></figcaption>
-    <p class="estrelas" aria-label="Nota 5 de 5">★★★★★</p><blockquote></blockquote>
-    <button class="curtir" aria-pressed="false" aria-label="Curtir comentário"><span data-icon="coracao"></span> <b>${curtidas}</b></button>`;
-  // textContent: o texto digitado nunca é interpretado como HTML
+  f.innerHTML = `<figcaption><img class="avatar" src="assets/depoimentos/${n}.webp" width="48" height="48" loading="lazy" alt="">
+    <span><span class="nome"></span><small>Depoimento de aluno(a)</small></span></figcaption>
+    <img class="print" src="assets/depoimentos/${n}.png" width="${w}" height="${h}" loading="lazy">`;
+  // textContent: nomes nunca são interpretados como HTML
   $('.nome', f).textContent = nome;
-  $('blockquote', f).textContent = texto;
-  const av = $('.avatar', f);
-  if (foto) av.style.backgroundImage = `url("${foto}")`; else av.textContent = nome.split(' ').pop()[0];
-  return f;
-}
-DEPOIMENTOS.forEach((d, i) => carrossel.append(cartao(d, C.fotos.alunos[i])));
-carrossel.addEventListener('click', e => {
-  const b = e.target.closest('.curtir');
-  if (!b) return;
-  const ativo = b.getAttribute('aria-pressed') !== 'true';
-  b.setAttribute('aria-pressed', ativo);
-  $('b', b).textContent = +$('b', b).textContent + (ativo ? 1 : -1);
+  $('.print', f).alt = `Mensagem de WhatsApp enviada por ${nome} sobre os cursos do professor`;
+  carrossel.append(f);
 });
 const rolar = d => carrossel.scrollBy({ left: d * ($('.depoimento', carrossel).offsetWidth + 20) });
 carrossel.style.scrollBehavior = semMovimento ? 'auto' : 'smooth';
 $$('[data-rolar]').forEach(b => b.addEventListener('click', () => rolar(+b.dataset.rolar)));
-$('#formComentario').addEventListener('submit', e => {
-  e.preventDefault();
-  const campo = $('#novoComentario'), texto = campo.value.trim();
-  if (!texto) return;
-  const novo = cartao(['Visitante Você', texto, 0]);
-  $('.estrelas', novo).remove();
-  carrossel.prepend(novo);
-  pintarIcones(novo);
-  carrossel.scrollTo({ left: 0 });
-  campo.value = '';
-});
 
 /* ---------- Barra de leitura e barra do celular ---------- */
 function aoRolar() {

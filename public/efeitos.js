@@ -151,9 +151,10 @@ mostrarPasso(semMovimento ? 5 : 0);
 
 /* ---------- Calculadora da promoção: digita a conta do desconto ---------- */
 const calc = $('.calculadora'), visorCalc = $('.calc-visor'), conta = $('#calcConta'), total = $('#calcTotal');
-const { oferta, finalDaPagina } = window.CONFIG.precos;
-const desconto = oferta - finalDaPagina;
-const sequencia = [...String(oferta), '−', ...String(desconto), '='];
+const { oferta, final: finalDaPagina } = window.CONFIG.cursos.simples;
+const desconto = Math.round((oferta - finalDaPagina) * 100) / 100;
+const numTexto = n => String(n).replace('.', ',');
+const sequencia = [...numTexto(oferta), '−', ...numTexto(desconto), '='];
 let posicao = 0, relogioCalc = null;
 function apertar() {
   if (posicao === 0) { conta.textContent = ''; total.textContent = '0'; visorCalc.classList.remove('pronto'); }
@@ -162,7 +163,7 @@ function apertar() {
   tecla.classList.add('apertada');
   setTimeout(() => tecla.classList.remove('apertada'), 220);
   if (t === '=') {
-    conta.textContent = `${oferta} − ${desconto} =`;
+    conta.textContent = `${numTexto(oferta)} − ${numTexto(desconto)} =`;
     total.textContent = curto(finalDaPagina);
     visorCalc.classList.add('pronto');
     posicao = 0;
@@ -173,7 +174,7 @@ function apertar() {
   total.textContent = conta.textContent.split(' − ').pop() || total.textContent;
   relogioCalc = setTimeout(apertar, 380);
 }
-conta.textContent = `${oferta} − ${desconto} =`;
+conta.textContent = `${numTexto(oferta)} − ${numTexto(desconto)} =`;
 total.textContent = curto(finalDaPagina);
 if (!semMovimento) {
   // só anima enquanto está na tela
